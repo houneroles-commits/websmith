@@ -1,0 +1,19 @@
+{
+  "name": "websmith",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Websmith — Two-sided marketplace for custom website projects with escrow payments",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "migrate": "npm --prefix server run migrate",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

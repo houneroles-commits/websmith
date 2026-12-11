@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * WebSmith Design System Tokens
+ * Exact match to WebSmith Design System reference:
+ * Primary: #FF6B00 | Secondary: #FF8A32 | Surface: #F8F9FC | On-Surface: #0B0F19
+ */
+:root {
+  --ws-primary: #FF6B00;
+  --ws-secondary: #FF8A32;
+  --ws-on-primary: #080A0F;
+
+  /* Light mode tokens */
+  --bg-page: #F8F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F3F8;
+  --bg-elevated: #ECEFF5;
+
+  --text-primary: #0B0F19;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+
+  --border-subtle: #E2E5EC;
+  --border-strong: #CBD5E1;
+
+  --accent: #FF6B00;
+  --accent-hover: #FF8A32;
+  --accent-text: #B84700; /* on-primary-container */
+  --accent-soft: #FFF1E6; /* primary-container */
+
+  --semantic-success: #15803D;
+  --semantic-success-dot: #16A34A;
+  --semantic-success-bg: #DCFCE7;
+  --semantic-warning: #B45309;
+  --semantic-warning-bg: #FEF3C7;
+  --semantic-error: #EF4444;
+  --semantic-error-bg: #FEE2E2;
+}
+
+.dark {
+  --bg-page: #0B0F19;
+  --bg-surface: #131826;
+  --bg-subtle: #1A2133;
+  --bg-elevated: #232B40;
+
+  --text-primary: #F8F9FC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --border-subtle: #232B40;
+  --border-strong: #334155;
+
+  --accent: #FF6B00;
+  --accent-hover: #FF8A32;
+  --accent-text: #FF8A32;
+  --accent-soft: rgba(255, 107, 0, 0.16);
+
+  --semantic-success: #4ADE80;
+  --semantic-success-dot: #22C55E;
+  --semantic-success-bg: rgba(22, 163, 74, 0.16);
+  --semantic-warning: #FBBF24;
+  --semantic-warning-bg: rgba(251, 191, 36, 0.14);
+  --semantic-error: #F87171;
+  --semantic-error-bg: rgba(239, 68, 68, 0.15);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-page);
+    background-image:
+      radial-gradient(900px circle at 12% 8%, rgba(255, 107, 0, 0.07), transparent 60%),
+      radial-gradient(800px circle at 88% 85%, rgba(255, 138, 50, 0.06), transparent 60%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(900px circle at 12% 8%, rgba(255, 107, 0, 0.12), transparent 60%),
+      radial-gradient(800px circle at 88% 85%, rgba(255, 138, 50, 0.07), transparent 60%);
+  }
+
+  /*
+   * From Uiverse.io by cohencoo - https://uiverse.io/cohencoo/dry-rat-94
+   * MIT License, Copyright (c) cohencoo (Cohen)
+   */
+  .ws-uiverse-loader {
+    width: 70px;
+    height: 70px;
+    background: #ffa600;
+    border-radius: 50px;
+    -webkit-mask: radial-gradient(circle 31px at 50% calc(100% + 13px), #000 95%, #0000) top 4px left 50%,
+      radial-gradient(circle 31px, #000 95%, #0000) center,
+      radial-gradient(circle 31px at 50% -13px, #000 95%, #0000) bottom 4px left 50%,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    -webkit-mask-repeat: no-repeat;
+    animation: ws-uiverse-cu10 1.5s infinite;
+  }
+
+  @keyframes ws-uiverse-cu10 {
+    0% {
+      -webkit-mask-size: 0 18px, 0 18px, 0 18px, auto;
+    }
+    16.67% {
+      -webkit-mask-size: 100% 18px, 0 18px, 0 18px, auto;
+    }
+    33.33% {
+      -webkit-mask-size: 100% 18px, 100% 18px, 0 18px, auto;
+    }
+    50% {
+      -webkit-mask-size: 100% 18px, 100% 18px, 100% 18px, auto;
+    }
+    66.67% {
+      -webkit-mask-size: 0 18px, 100% 18px, 100% 18px, auto;
+    }
+    83.33% {
+      -webkit-mask-size: 0 18px, 0 18px, 100% 18px, auto;
+    }
+    100% {
+      -webkit-mask-size: 0 18px, 0 18px, 0 18px, auto;
+    }
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Inter', 'Geist', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-brand-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-brand-script {
+    font-family: 'Alex Brush', cursive;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-elevated) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.fade-in-up {
+  animation: fadeInUp 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hero-ambient {
+  background-image: radial-gradient(640px circle at 78% 22%, rgba(255, 107, 0, 0.12), transparent 65%),
+    radial-gradient(rgba(11, 15, 25, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.dark .hero-ambient {
+  background-image: radial-gradient(640px circle at 78% 22%, rgba(255, 107, 0, 0.16), transparent 65%),
+    radial-gradient(rgba(248, 249, 252, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
